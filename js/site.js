@@ -204,6 +204,4 @@
   renderTiktokEmbeds()
   applyHrefKeys(document.getElementById('videos'))
 
-  const yearEl = document.getElementById('footerYear')
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear())
 })()

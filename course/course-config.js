@@ -23,7 +23,7 @@ window.RishuntangCourseConfig = {
       id: 'ziwei-online-2026',
       title: '日舜堂紫微斗數線上教學（2026）',
       summary:
-        '以影片示範搭配日舜堂排盤軟體實作。老師在影片中操作軟體並講解命盤結構，學員可在右側同步練習。',
+        '2026 線上教學課程即將推出，目前課程製作中。完成後以影片示範搭配日舜堂排盤，學員可邊看邊排。',
       status: 'coming-soon',
       modules: [
         {

@@ -37,8 +37,8 @@
     videoBody.innerHTML =
       '<div class="lesson-video-placeholder">' +
       '<div class="ph-icon" aria-hidden="true">▶</div>' +
-      '<p>本集影片製作中</p>' +
-      '<p class="ph-sub">上架後將在此播放老師示範操作排盤的錄影內容</p>' +
+      '<p>課程製作中</p>' +
+      '<p class="ph-sub">完成後將在此播放老師示範操作排盤的錄影</p>' +
       (lesson.durationMin != null
         ? '<p class="ph-sub">預估片長約 ' + lesson.durationMin + ' 分鐘</p>'
         : '') +
@@ -84,7 +84,7 @@
           api.lessonPageUrl(course.id, l.id) +
           '">' +
           api.escapeHtml(l.title) +
-          (api.lessonHasVideo(l) ? '' : ' · 待上') +
+          (api.lessonHasVideo(l) ? '' : ' · 課程製作中') +
           '</a>'
       })
     })

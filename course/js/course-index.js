@@ -20,7 +20,7 @@
     html += '<h2>' + api.escapeHtml(course.title) + '</h2>'
     html += '<p>' + api.escapeHtml(course.summary || '') + '</p>'
     if (course.status === 'coming-soon') {
-      html += '<span class="course-status">影片陸續上架中</span>'
+      html += '<span class="course-status">課程製作中</span>'
     }
     html += '</div>'
 
@@ -32,7 +32,7 @@
         const hasVideo = api.lessonHasVideo(lesson)
         const badge = hasVideo
           ? '<span class="lesson-badge lesson-badge--video-ready">已上架</span>'
-          : '<span class="lesson-badge lesson-badge--video-pending">影片待上</span>'
+          : '<span class="lesson-badge lesson-badge--video-pending">課程製作中</span>'
         const dur =
           lesson.durationMin != null
             ? '<span class="lesson-badge">' + lesson.durationMin + ' 分鐘</span>'
