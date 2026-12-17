@@ -398,6 +398,14 @@ img {
   font-size: 0.92rem;
 }
 
+.service-soon {
+  margin: 0;
+  align-self: flex-start;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--brand-brown);
+}
+
 .service-card .btn.is-disabled,
 .btn.is-disabled {
   opacity: 0.5;
