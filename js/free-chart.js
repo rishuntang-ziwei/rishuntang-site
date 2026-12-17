@@ -19,14 +19,7 @@
     errorEl.textContent = message
   }
 
-  function todaySolarDate() {
-    const d = new Date()
-    const y = d.getFullYear()
-    const m = String(d.getMonth() + 1).padStart(2, '0')
-    const day = String(d.getDate()).padStart(2, '0')
-    return y + '-' + m + '-' + day
-  }
-
+  // TODO: 農曆換算尚未實作
   function getPayload() {
     const genderEl = document.querySelector('input[name="gender"]:checked')
     if (!genderEl) throw new Error('請選擇性別')
@@ -52,8 +45,33 @@
     }
   }
 
-  const solarDate = document.getElementById('solarDate')
-  if (solarDate && !solarDate.value) solarDate.value = todaySolarDate()
+  const submitBtn = document.getElementById('freeChartSubmit')
+  const missingEl = document.getElementById('freeChartMissing')
+
+  function missingLabels() {
+    const missing = []
+    if (!document.querySelector('input[name="gender"]:checked')) missing.push('性別')
+    if (!document.getElementById('solarDate')?.value) missing.push('國曆出生日期')
+    if (!document.getElementById('time')?.value) missing.push('出生時辰')
+    return missing
+  }
+
+  function updateSubmitGate() {
+    const missing = missingLabels()
+    if (submitBtn) submitBtn.disabled = missing.length > 0
+    if (!missingEl) return
+    if (!missing.length) {
+      missingEl.hidden = true
+      missingEl.textContent = ''
+      return
+    }
+    missingEl.hidden = false
+    missingEl.textContent = '尚未填寫：' + missing.join('、')
+  }
+
+  form.addEventListener('input', updateSubmitGate)
+  form.addEventListener('change', updateSubmitGate)
+  updateSubmitGate()
 
   form.addEventListener('submit', function (e) {
     e.preventDefault()

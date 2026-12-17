@@ -29,6 +29,15 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+}
+
+#about,
+#teacher,
+#services,
+#videos,
+#contact {
+  scroll-margin-top: 112px;
 }
 
 body {
@@ -61,8 +70,9 @@ img {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 253, 249, 0.92);
-  backdrop-filter: blur(8px);
+  background: var(--paper-surface);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   border-bottom: 1px solid var(--brand-gold-light);
 }
 
@@ -609,19 +619,80 @@ img {
 }
 
 .tiktok-embed-wrap {
-  width: 100%;
-  min-height: 740px;
+  width: min(100%, 320px);
+  margin: 0 auto;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border);
-  background: #111;
+  background: var(--paper-surface);
   box-shadow: var(--shadow-card);
+}
+
+.tiktok-poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper-muted);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  aspect-ratio: 9 / 16;
+  max-height: 480px;
+}
+
+.tiktok-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tiktok-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--brand-red);
+  box-shadow: 0 4px 16px rgba(44, 24, 16, 0.28);
+}
+
+.tiktok-play::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 22px;
+  border-style: solid;
+  border-width: 14px 0 14px 22px;
+  border-color: transparent transparent transparent var(--paper-surface);
+}
+
+.tiktok-embed-wrap.is-playing {
+  background: #1a120e;
 }
 
 .tiktok-embed-frame {
   display: block;
   width: 100%;
-  height: 740px;
+  height: min(70vh, 560px);
+  min-height: 420px;
+  border: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
   border: 0;
 }
 
@@ -651,6 +722,10 @@ img {
     display: inline-block;
   }
 
+  .site-header .container {
+    position: static;
+  }
+
   .site-nav {
     display: none;
     position: absolute;
@@ -660,7 +735,7 @@ img {
     flex-direction: column;
     align-items: stretch;
     padding: 12px 16px 16px;
-    background: rgba(255, 253, 249, 0.98);
+    background: var(--paper-surface);
     border-bottom: 1px solid var(--brand-gold-light);
   }
 
@@ -680,8 +755,8 @@ img {
     border-bottom: 0;
   }
 
-  .site-header .container {
-    position: relative;
+  .site-header {
+    background: var(--paper-surface);
   }
 
   .two-col {
@@ -693,8 +768,49 @@ img {
   }
 }
 
+.free-chart-body .header-inner {
+  flex-wrap: wrap;
+}
+
+.free-chart-body .site-nav.site-nav--inline a {
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 6px 2px;
+}
+
 .free-chart-page .section-head h1 {
+  margin: 0 0 8px;
   font-size: clamp(1.75rem, 4vw, 2.25rem);
+  color: var(--brand-brown);
+  letter-spacing: 0.08em;
+}
+
+.form-hint {
+  margin: 0 0 4px;
+  color: var(--brand-red);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.form-calendar-note {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.form-missing {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--paper-muted);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .free-chart-card {
