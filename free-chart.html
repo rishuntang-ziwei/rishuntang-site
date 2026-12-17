@@ -8,16 +8,16 @@
       name="description"
       content="免費試排紫微斗數命盤，無需登入。填寫出生資料即可開啟排盤，並可選擇整體、戀愛或事業運勢進行 AI 簡易解析。"
     />
-    <link rel="icon" href="./assets/logo.png?v=20260718b" type="image/png" />
+    <link rel="icon" href="./assets/logo.png?v=20261217c" type="image/png" />
     <link rel="stylesheet" href="./css/site.css" />
   </head>
-  <body>
+  <body class="free-chart-body">
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand-link" href="./index.html">
           <img
             class="site-logo site-logo--header"
-            src="./assets/logo.png?v=20260718b"
+            src="./assets/logo.png?v=20261217c"
             alt="日舜堂 RISHUNTANG"
             width="200"
             height="200"
@@ -28,9 +28,9 @@
             <span class="brand-tag">紫微斗數 · 免費試排</span>
           </span>
         </a>
-        <nav class="site-nav is-open" aria-label="主要導覽">
+        <nav class="site-nav site-nav--inline" aria-label="主要導覽">
           <a href="./index.html">返回官網</a>
-          <a class="nav-cta" data-href-key="memberLogin" href="https://rishuntang-ziwei.github.io/rishuntang-ziwei/index.html">會員登入</a>
+          <a data-href-key="memberLogin" href="https://rishuntang-ziwei.github.io/rishuntang-ziwei/index.html">會員登入</a>
         </nav>
       </div>
     </header>
@@ -59,8 +59,9 @@
 
             <div class="form-row">
               <label for="solarDate">國曆出生日期</label>
-              <p class="form-note">以國曆排盤（陽曆）</p>
-              <input id="solarDate" type="date" required />
+              <p class="form-hint">請選擇國曆出生日期</p>
+              <p class="form-calendar-note">目前僅提供國曆</p>
+              <input id="solarDate" type="date" required autocomplete="off" />
             </div>
 
             <div class="form-row">
@@ -95,7 +96,8 @@
 
             <p id="freeChartError" class="form-error" hidden></p>
 
-            <button type="submit" class="btn btn-primary btn-block">開始免費試排</button>
+            <p id="freeChartMissing" class="form-missing">尚未填寫：性別、國曆出生日期、出生時辰</p>
+            <button type="submit" class="btn btn-primary btn-block" id="freeChartSubmit" disabled>開始免費試排</button>
           </form>
 
           <div class="free-chart-footnote">

@@ -162,16 +162,30 @@
       return
     }
 
+    const covers = {
+      '7629953816779099399': './assets/tiktok-7629953816779099399.jpg',
+    }
+
     root.innerHTML = entries
       .map(function (item) {
+        const cover = covers[item.videoId]
+        const image = cover
+          ? '<img src="' +
+            escapeHtml(cover) +
+            '" alt="" onerror="this.remove()">'
+          : ''
         return (
           '<figure class="video-item tiktok-item">' +
           '<div class="tiktok-embed-wrap">' +
-          '<iframe class="tiktok-embed-frame" src="https://www.tiktok.com/embed/v2/' +
+          '<button type="button" class="tiktok-poster" data-video-id="' +
           escapeHtml(item.videoId) +
-          '" title="' +
+          '" data-title="' +
           escapeHtml(item.title) +
-          '" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>' +
+          '">' +
+          image +
+          '<span class="tiktok-play" aria-hidden="true"></span>' +
+          '<span class="visually-hidden">播放 TikTok 影片</span>' +
+          '</button>' +
           '</div>' +
           '<p class="video-caption">' +
           '<a href="' +
@@ -182,6 +196,22 @@
         )
       })
       .join('')
+
+    root.addEventListener('click', function (event) {
+      const btn = event.target.closest('.tiktok-poster')
+      if (!btn || !root.contains(btn)) return
+      const videoId = btn.getAttribute('data-video-id')
+      const title = btn.getAttribute('data-title') || 'TikTok 影片'
+      const wrap = btn.parentNode
+      if (!videoId || !wrap) return
+      wrap.classList.add('is-playing')
+      wrap.innerHTML =
+        '<iframe class="tiktok-embed-frame" src="https://www.tiktok.com/player/v1/' +
+        escapeHtml(videoId) +
+        '?autoplay=1" title="' +
+        escapeHtml(title) +
+        '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
+    })
   }
 
   renderAbout()
