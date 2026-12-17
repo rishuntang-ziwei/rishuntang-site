@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>紫微斗數線上教學｜國際日舜堂</title>
+    <title>線下課程｜國際日舜堂</title>
     <meta
       name="description"
-      content="日舜堂紫微斗數線上教學 — 老師影片示範搭配排盤軟體，學員同步操作練習。"
+      content="國際日舜堂線下課程為實體小班，費用請洽詢。"
     />
     <link rel="icon" href="../assets/logo.png?v=20260718b" type="image/png" />
-    <link rel="stylesheet" href="./css/course.css?v=20261028" />
+    <link rel="stylesheet" href="../css/site.css" />
   </head>
-  <body>
-    <header class="site-header course-header">
+  <body class="course-page">
+    <header class="site-header">
       <div class="container header-inner">
-        <a class="brand-link" href="./index.html">
+        <a class="brand-link" href="../index.html">
           <img
             class="site-logo site-logo--header"
             src="../assets/logo.png?v=20260718b"
@@ -25,46 +25,70 @@
           />
           <span class="brand-text">
             <span class="brand-name">國際日舜堂</span>
-            <span class="brand-tag">紫微斗數線上教學</span>
+            <span class="brand-tag">線下課程</span>
           </span>
         </a>
-        <nav class="site-nav" aria-label="教學站導覽">
+        <nav class="site-nav site-nav--inline" aria-label="線下課程導覽">
           <a href="../index.html">返回官網</a>
-          <a href="./index.html" aria-current="page">課程目錄</a>
-          <a class="nav-cta" href="https://rishuntang-ziwei.github.io/rishuntang-ziwei/chart.html?guest=1" target="_blank" rel="noopener noreferrer">開啟排盤</a>
         </nav>
       </div>
     </header>
 
-    <main class="course-main">
+    <main class="section">
       <div class="container">
-        <section class="course-hero">
-          <h1 id="coursePageTitle">紫微斗數線上教學</h1>
-          <p class="course-hero-lead" id="coursePageLead">老師示範 · 學員同步操作排盤軟體</p>
-          <div class="course-mode-card">
-            <div class="card">
-              <h3>教學影片</h3>
-              <p>老師以錄影示範操作日舜堂排盤，並講解命盤結構。2026 課程即將推出，目前課程製作中。</p>
-            </div>
-            <div class="card">
-              <h3>同步練習</h3>
-              <p>同一頁可邊看邊排，跟著操作日舜堂排盤。</p>
-            </div>
-          </div>
-        </section>
-
-        <div id="courseCatalog" class="course-catalog" aria-live="polite"></div>
+        <div class="section-head">
+          <h1>線下課程</h1>
+          <p>實體小班</p>
+        </div>
+        <article class="card course-sheet">
+          <p>
+            <a
+              class="hq-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9C%8B%E9%9A%9B%E6%97%A5%E8%88%9C%E5%A0%82%E7%B8%BD%E9%83%A8%E6%9A%A8%E7%8E%89%E6%97%A8%E6%B8%85%E9%81%93%E9%99%A2%EF%BC%9A%E9%AB%98%E9%9B%84%E5%B8%82%E6%96%B0%E8%88%88%E5%8D%80%E6%B8%A4%E6%B5%B7%E8%A1%9722-1%E8%99%9F"
+              target="_blank"
+              rel="noopener noreferrer"
+              >國際日舜堂總部暨玉旨清道院：高雄市新興區渤海街22-1號</a
+            >
+          </p>
+          <p>費用請洽詢</p>
+          <ul class="service-contacts">
+            <li>
+              <a href="mailto:contact@rishuntang.com">Email contact@rishuntang.com</a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/holin4176" target="_blank" rel="noopener noreferrer">Facebook</a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@holin417690" target="_blank" rel="noopener noreferrer">TikTok</a>
+            </li>
+            <li>
+              <div class="wechat-row">
+                <span>WeChat ID：<span id="wechatId" class="wechat-id">holin4176</span></span>
+                <button
+                  type="button"
+                  class="btn btn-secondary copy-btn"
+                  id="copyWechat"
+                  data-copy-text="holin4176"
+                  data-copy-target="wechatId"
+                  data-copy-status="copyWechatStatus"
+                >
+                  複製
+                </button>
+              </div>
+              <p id="copyWechatStatus" class="copy-status" aria-live="polite" hidden>已複製</p>
+            </li>
+          </ul>
+        </article>
       </div>
     </main>
 
     <footer class="site-footer">
       <div class="container">
         <p>© 2026 國際日舜堂</p>
+        <p><a href="../index.html">返回官網</a></p>
       </div>
     </footer>
 
-    <script src="./course-config.js?v=20261028"></script>
-    <script src="./js/course-common.js?v=20261028"></script>
-    <script src="./js/course-index.js?v=20261028"></script>
+    <script src="../js/site.js"></script>
   </body>
 </html>

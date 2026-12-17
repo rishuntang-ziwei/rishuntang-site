@@ -1,7 +1,4 @@
 (function () {
-  const cfg = window.RishuntangSiteConfig
-  if (!cfg) return
-
   const navToggle = document.getElementById('navToggle')
   const siteNav = document.getElementById('siteNav')
   if (navToggle && siteNav) {
@@ -16,6 +13,46 @@
       })
     })
   }
+
+  function selectElementText(el) {
+    if (!el) return
+    const range = document.createRange()
+    range.selectNodeContents(el)
+    const selection = window.getSelection()
+    if (!selection) return
+    selection.removeAllRanges()
+    selection.addRange(range)
+  }
+
+  document.querySelectorAll('[data-copy-text]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const text = btn.getAttribute('data-copy-text') || ''
+      const targetId = btn.getAttribute('data-copy-target')
+      const target = targetId ? document.getElementById(targetId) : null
+      const statusId = btn.getAttribute('data-copy-status')
+      const status = statusId ? document.getElementById(statusId) : null
+
+      function markCopied() {
+        btn.textContent = '已複製'
+        if (status) {
+          status.hidden = false
+          status.textContent = '已複製'
+        }
+      }
+
+      if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        selectElementText(target)
+        return
+      }
+
+      navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+        selectElementText(target)
+      })
+    })
+  })
+
+  const cfg = window.RishuntangSiteConfig
+  if (!cfg) return
 
   function applyHrefKeys(scope) {
     const root = scope || document
@@ -92,58 +129,6 @@
       .replace(/"/g, '&quot;')
   }
 
-  function parseYoutubeId(input) {
-    if (!input) return ''
-    const value = String(input).trim()
-    if (/^[A-Za-z0-9_-]{11}$/.test(value)) return value
-    const match = value.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([A-Za-z0-9_-]{11})/)
-    return match ? match[1] : ''
-  }
-
-  function renderYoutubeEmbeds() {
-    const root = document.getElementById('youtubeEmbeds')
-    if (!root) return
-
-    const items = Array.isArray(cfg.youtubeEmbeds) ? cfg.youtubeEmbeds : []
-    const valid = items
-      .map(function (item) {
-        const id = parseYoutubeId(item && (item.id || item.url))
-        if (!id) return null
-        return {
-          id: id,
-          title: item.title || 'YouTube 影片',
-        }
-      })
-      .filter(Boolean)
-
-    if (!valid.length) {
-      root.innerHTML =
-        '<p class="video-empty">尚未設定精選 YouTube 影片。請在 <code>js/site-config.js</code> 的 <code>youtubeEmbeds</code> 貼上影片網址，或<a data-href-key="youtube" href="' +
-        escapeHtml(cfg.links.youtube || '#') +
-        '">前往 YouTube 頻道</a>觀看。</p>'
-      return
-    }
-
-    root.innerHTML = valid
-      .map(function (item) {
-        return (
-          '<figure class="video-item">' +
-          '<div class="video-embed">' +
-          '<iframe src="https://www.youtube.com/embed/' +
-          escapeHtml(item.id) +
-          '" title="' +
-          escapeHtml(item.title) +
-          '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>' +
-          '</div>' +
-          '<figcaption class="video-caption">' +
-          escapeHtml(item.title) +
-          '</figcaption>' +
-          '</figure>'
-        )
-      })
-      .join('')
-  }
-
   function parseTiktokVideoId(input) {
     if (!input) return ''
     const match = String(input).match(/\/video\/(\d+)/)
@@ -200,8 +185,6 @@
   }
 
   renderAbout()
-  renderYoutubeEmbeds()
   renderTiktokEmbeds()
   applyHrefKeys(document.getElementById('videos'))
-
 })()
