@@ -10,20 +10,26 @@ window.RishuntangSiteConfig = {
     subtitle: '準確、實用、大眾化 — 日舜堂紫微斗數',
     paragraphs: [
       '國際日舜堂成立於 2000 年，迄今已有 26 年的歷史。主持人川益老師是先天通，由神明直接傳授紫微斗數，並自成一派；日舜堂紫微斗數講求：準確、實用、大眾化。',
-      '成立至今已經訓練出超過兩百名專業命理師。每年僅開班授業 1 個梯次，今年預計開授第 21 梯次，全都是小班制，目的就是讓學生們能更好的學習紫微斗數。',
+      '學成通過命理師考試並實際執業的命理師人數超過百人。每年僅開班授業 1 個梯次，今年預計開授第 21 梯次，全都是小班制，目的就是讓學生們能更好的學習紫微斗數。',
       '我們不教複雜的諸星定義；我們的排盤方式，從 108 顆星簡化成 41 顆最常使用、也最容易理解學習的星曜。我們不談難懂的四化飛星，我們教你用最快速、最簡易的方式看懂命盤。',
-      '日舜堂紫微斗數將中華幾千年斗數精華融入現代生活之中。我們不談鑑古知今那種空泛的舊思維，我們希望讓更多的人更容易學習紫微斗數；2026 全新線上教學課程即將推出，目前課程製作中，敬請期待。',
+      '日舜堂紫微斗數將中華幾千年斗數精華融入現代生活之中。我們不談鑑古知今那種空泛的舊思維，我們希望讓更多的人更容易學習紫微斗數。',
     ],
     highlights: [
       { title: '準確 · 實用 · 大眾化', text: '日舜堂紫微斗數三大核心，讓解盤回到生活實務。' },
       { title: '41 顆核心星曜', text: '化繁為簡，不教艱深諸星定義，也不談難懂的四化飛星。' },
-      { title: '第 21 梯小班授課', text: '每年一梯、小班制深耕。2026 線上教學課程即將推出，目前課程製作中。' },
+      { title: '第 21 梯小班授課', text: '每年一梯、小班制深耕。' },
     ],
   },
   teacher: {
     name: '川益老師',
     title: '日舜堂紫微斗數講師',
-    bio: '川益老師長年鑽研紫微斗數，承日舜堂安星法脈，擅長將深奧星理化為易懂、可實踐的解盤與教學。',
+    subtitle: '日舜堂創辦人，專精紫微斗數教學與解盤',
+    paragraphs: [
+      '川益老師為神授先天通，2000 年自創門派『日舜堂國際紫微斗數學會』，擁有超過 25 年論命經驗，經手命盤超過萬份，15 年以上命理玄學教學經驗，學員遍佈美洲、亞洲、澳洲；學成通過命理師考試並實際執業的命理師人數超過百人。',
+      '除紫微斗數外，亦精通陽宅風水、擇日剖腹、命名改名、開業擇日、企業顧問等專業項目。',
+      '每日不定時 TikTok 直播，線上解答疑難問題，歡迎追蹤開啟通知。',
+    ],
+    tags: ['紫微斗數', '陽宅風水', '擇日剖腹', '命名改名', '開業擇日', '企業顧問'],
   },
   links: {
     /** 現有排盤系統（方案 B 工具入口） */
@@ -32,18 +38,22 @@ window.RishuntangSiteConfig = {
     freeChart: './free-chart.html',
     /** 訪客模式排盤（由 free-chart 開新視窗） */
     guestChartApp: 'https://rishuntang-ziwei.github.io/rishuntang-ziwei/chart.html?guest=1',
-    /** 線上教學站（影片＋同步排盤） */
+    /** 線下課程說明頁 */
     courseHome: './course/index.html',
     memberLogin: 'https://rishuntang-ziwei.github.io/rishuntang-ziwei/index.html',
+    /** 保留連結，公開頁不再使用 */
     youtube: 'https://www.youtube.com/@holin4176',
     tiktok: 'https://www.tiktok.com/@holin417690',
     line: '', // 例：https://line.me/...
     email: 'contact@rishuntang.com',
     facebook: 'https://www.facebook.com/holin4176',
     instagram: '',
+    wechatId: 'holin4176',
+    hqMap:
+      'https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E9%9A%9B%E6%97%A5%E8%88%9C%E5%A0%82%E7%B8%BD%E9%83%A8%E6%9A%A8%E7%8E%89%E6%97%A8%E6%B8%85%E9%81%93%E9%99%A2%EF%BC%9A%E9%AB%98%E9%9B%84%E5%B8%82%E6%96%B0%E8%88%88%E5%8D%80%E6%B8%A4%E6%B5%B7%E8%A1%9722-1%E8%99%9F',
   },
   /**
-   * YouTube 內嵌：填 videoId 或完整網址即可
+   * YouTube 內嵌：填 videoId 或完整網址即可。公開頁不再渲染。
    * 例：{ id: 'dQw4w9WgXcQ', title: '影片標題' }
    * 例：{ url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' }
    */
@@ -64,41 +74,26 @@ window.RishuntangSiteConfig = {
   ],
   services: [
     {
-      id: 'youtube',
-      icon: '▶',
-      title: 'YouTube 影片',
-      desc: '川益老師 YouTube 頻道，精選教學、解盤與命理分享。',
-      cta: '前往頻道',
-      hrefKey: 'youtube',
-    },
-    {
       id: 'tiktok',
       icon: '◎',
       title: 'TikTok 直播',
-      desc: '川益老師 TikTok 直播與短影片，即時互動、答疑與斗數入門。',
+      desc: '每日不定時 TikTok 直播，線上解答疑難問題，歡迎追蹤開啟通知。',
       cta: '前往 TikTok',
       hrefKey: 'tiktok',
-    },
-    {
-      id: 'online',
-      icon: '☁',
-      title: '線上教學',
-      desc: '2026 線上教學課程即將推出，目前課程製作中。',
-      status: 'soon',
     },
     {
       id: 'offline',
       icon: '⌂',
       title: '線下教學',
-      desc: '實體課程資訊整理中。',
-      status: 'soon',
+      desc: '實體小班。國際日舜堂總部暨玉旨清道院：高雄市新興區渤海街22-1號。費用請洽詢。',
+      hrefKey: 'courseHome',
     },
     {
       id: 'consult',
       icon: '✦',
       title: '斗數相關服務',
-      desc: '諮詢與相關服務整理中。',
-      status: 'soon',
+      desc: '費用請洽詢。',
+      hrefKey: 'email',
     },
   ],
 }

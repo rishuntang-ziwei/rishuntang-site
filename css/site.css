@@ -78,6 +78,7 @@ img {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
   text-decoration: none;
   color: inherit;
 }
@@ -324,6 +325,29 @@ img {
   color: var(--ink-muted);
 }
 
+.skill-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 1em;
+  padding: 0;
+  max-width: 100%;
+}
+
+.skill-tags li {
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid var(--brand-gold);
+  border-radius: 999px;
+  background: var(--paper-muted);
+  color: var(--brand-brown);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
 .prose p {
   margin: 0 0 1em;
 }
@@ -362,7 +386,7 @@ img {
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 18px;
 }
 
@@ -386,9 +410,72 @@ img {
 
 .service-card p {
   margin: 0;
-  flex: 1;
+  flex: 0 1 auto;
   color: var(--ink-muted);
   font-size: 0.98rem;
+}
+
+.service-contacts {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.95rem;
+}
+
+.service-contacts li,
+.hq-link {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wechat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+}
+
+.wechat-id {
+  color: var(--ink);
+  user-select: all;
+}
+
+.copy-btn {
+  padding: 6px 12px;
+  font-size: 0.92rem;
+}
+
+.copy-status {
+  margin: 8px 0 0;
+  color: var(--brand-brown);
+  font-size: 0.92rem;
+}
+
+.contact-item--wide {
+  grid-column: 1 / -1;
+}
+
+.course-page .section-head h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  color: var(--brand-brown);
+  letter-spacing: 0.08em;
+}
+
+.course-page .course-sheet {
+  display: grid;
+  gap: 14px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.course-page .header-inner {
+  flex-wrap: wrap;
 }
 
 .service-card .btn {
@@ -512,7 +599,7 @@ img {
 
 .tiktok-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 20px;
   justify-items: center;
 }
@@ -579,6 +666,18 @@ img {
 
   .site-nav.is-open {
     display: flex;
+  }
+
+  .site-nav.site-nav--inline {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    padding: 0;
+    background: transparent;
+    border-bottom: 0;
   }
 
   .site-header .container {
