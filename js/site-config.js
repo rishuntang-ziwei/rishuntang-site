@@ -44,7 +44,8 @@ window.RishuntangSiteConfig = {
     /** 保留連結，公開頁不再使用 */
     youtube: 'https://www.youtube.com/@holin4176',
     tiktok: 'https://www.tiktok.com/@holin417690',
-    line: '', // 例：https://line.me/...
+    line: 'https://line.me/R/ti/p/@082lqvzw',
+    studio: 'https://yuyoung.rishuntang.com',
     email: 'contact@rishuntang.com',
     facebook: 'https://www.facebook.com/holin4176',
     instagram: '',
